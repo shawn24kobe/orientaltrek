@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="10" fill="#f6efe6"/>
+  <rect x="10" y="18" width="44" height="8" rx="2" fill="#8b5e3c"/>
+  <rect x="16" y="26" width="6" height="22" rx="1" fill="#6b472b"/>
+  <rect x="42" y="26" width="6" height="22" rx="1" fill="#6b472b"/>
+  <rect x="28" y="26" width="8" height="6" rx="1" fill="#6b472b"/>
+  <circle cx="32" cy="12" r="6" fill="#d9b99b" opacity="0.0"/>
+  <g transform="translate(0,2)">
+    <path d="M14 46c0 1.1.9 2 2 2h32c1.1 0 2-.9 2-2v-2H14v2z" fill="#e6d7c9"/>
+  </g>
+  <title>Oriental Trek — stool</title>
+</svg>

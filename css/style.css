@@ -25,6 +25,9 @@ header { position: fixed; width: 100%; top: 0; background: #fff; box-shadow: 0 2
 .btn { background: #c49b6d; padding: 0.8rem 2rem; color: #fff; border-radius: 5px; transition: 0.3s; }
 .btn:hover { background: #a67c4f; }
 
+/* Hide the centered overlay text on the homepage hero so images are not obscured */
+.hero .hero-text { display: none; }
+
 @media (max-width: 768px) {
     .hero-text h1 { font-size: 2rem; }
     .slide-btn { width: 42px; height: 42px; font-size: 1.6rem; }
