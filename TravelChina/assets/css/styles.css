@@ -182,18 +182,57 @@ img {
   display: flex;
   flex-direction: column;
   min-height: 100%;
+  /* 使用弹性布局实现8:2的比例 */
+  height: 400px;
 }
 
-.card img {
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-}
-
-.card-body {
-  padding: 1.5rem;
-  display: grid;
-  gap: 1rem;
+/* 新的卡片图片链接样式 */
+.card-image-link {
+  position: relative;
+  display: block;
   flex: 1;
+  overflow: hidden;
+}
+
+.card-image-link img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.card-description {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  padding: 1rem;
+  margin: 0;
+  opacity: 0;
+  transform: translateY(100%);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.card-image-link:hover .card-description,
+.card-image-link:focus .card-description {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.card-image-link:hover img,
+.card-image-link:focus img {
+  transform: scale(1.05);
+}
+
+/* 调整卡片主体样式 */
+.card-body {
+  padding: 1rem 1.5rem 1.5rem;
+  display: grid;
+  gap: 0.5rem;
 }
 
 .card-body h3 {
@@ -204,12 +243,13 @@ img {
 .card-body p {
   margin: 0;
   color: var(--muted);
-  flex: 1;
+  /* 移除 flex: 1 以避免与固定高度冲突 */
 }
 
 .card-link {
   color: var(--primary);
   font-weight: 700;
+  align-self: end;
 }
 
 .feature-panel {
@@ -338,7 +378,12 @@ img {
     display: flex;
   }
 
+  .card {
+    height: 350px;
+  }
+  
   .card-body {
     padding: 1.25rem;
+    gap: 0.5rem;
   }
 }
