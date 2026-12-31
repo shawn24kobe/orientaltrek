@@ -70,3 +70,34 @@ if (count > 1) { updateSlide(); resetAuto(); }
 const header = document.querySelector('.site-header');
 const onScroll = () => { if (header) header.classList.toggle('scrolled', window.scrollY > 10); };
 window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+// Inquiry form submission via FormSubmit.co AJAX
+const inquiryForm = document.getElementById('inquiry-form');
+if (inquiryForm) {
+    const statusEl = document.getElementById('form-status');
+    const submitBtn = document.getElementById('submit-btn');
+    const endpoint = inquiryForm.getAttribute('action').replace('https://formsubmit.co/', 'https://formsubmit.co/ajax/');
+    inquiryForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Sending...'; }
+        if (statusEl) { statusEl.className = 'form-status'; statusEl.textContent = ''; }
+        try {
+            const response = await fetch(endpoint, {
+                method: 'POST',
+                headers: { 'Accept': 'application/json' },
+                body: new FormData(inquiryForm)
+            });
+            const data = await response.json();
+            if (response.ok && String(data.success) === 'true') {
+                if (statusEl) { statusEl.className = 'form-status success'; statusEl.textContent = 'Thank you! Your inquiry has been sent. We will reply soon.'; }
+                inquiryForm.reset();
+            } else {
+                throw new Error(data.message || 'Submission failed');
+            }
+        } catch (err) {
+            if (statusEl) { statusEl.className = 'form-status error'; statusEl.textContent = 'Could not send your message. Please try WhatsApp or email us directly.'; }
+        } finally {
+            if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Send Inquiry'; }
+        }
+    });
+}

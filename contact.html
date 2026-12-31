@@ -62,7 +62,11 @@
 
             <div class="form-wrap">
                 <h2>Send an inquiry</h2>
-                <form id="inquiry-form" action="mailto:xiaoyi24kobe@foxmail.com" method="post" enctype="text/plain">
+                <form id="inquiry-form" action="https://formsubmit.co/xiaoyi24kobe@foxmail.com" method="POST">
+                    <input type="hidden" name="_subject" value="New Website Inquiry - OrientalTrek">
+                    <input type="hidden" name="_template" value="table">
+                    <input type="hidden" name="_captcha" value="false">
+                    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
                     <div class="form-grid">
                         <div class="form-group">
                             <label for="name">Your Name *</label>
@@ -99,7 +103,8 @@
                             <textarea id="message" name="message" required placeholder="Tell us about the products, style, quantity, or project you need."></textarea>
                         </div>
                     </div>
-                    <button type="submit" class="btn btn-primary">Send Inquiry</button>
+                    <button type="submit" class="btn btn-primary" id="submit-btn">Send Inquiry</button>
+                    <div id="form-status" class="form-status" aria-live="polite"></div>
                     <p style="margin-top:.9rem;font-size:.82rem;color:var(--muted);">You can also message us directly on WhatsApp for a faster response.</p>
                 </form>
             </div>
